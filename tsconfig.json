@@ -13,6 +13,7 @@
     "isolatedModules": true,
     "jsx": "react-jsx",
     "incremental": true,
+    "baseUrl": ".",
     "plugins": [
       {
         "name": "next"
@@ -20,8 +21,11 @@
     ],
     "paths": {
       "@/*": ["./src/*"]
+      
     }
   },
+  "jsx": "react-jsx",
+  "types": ["react", "react-dom"],
   "include": [
     "next-env.d.ts",
     "**/*.ts",

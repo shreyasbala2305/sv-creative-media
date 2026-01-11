@@ -1,7 +1,12 @@
-import type { NextConfig } from "next";
-
-const nextConfig: NextConfig = {
-  /* config options here */
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  experimental: {
+    optimizeCss: true,
+  },
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
+  turbo: false,   // <- DISABLE TURBOPACK
 };
 
-export default nextConfig;
+module.exports = nextConfig;

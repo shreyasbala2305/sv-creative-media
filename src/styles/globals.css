@@ -1,0 +1,247 @@
+@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+/* Disable click outline */
+*:focus {
+  outline: none !important;
+}
+
+/* Prevent any animated overlay from blocking clicks */
+.disable-pointer {
+  pointer-events: none !important;
+}
+
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+#about, #services, #portfolio, #contact {
+  scroll-margin-top: 120px;
+}
+
+body {
+  background: var(--foreground);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fade-up.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Premium Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f0f0f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #9a5bff, #5bcbff, #3ae1a9);
+  border-radius: 12px;
+  border: 2px solid #0f0f0f;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #7ca1ff, #a97cff);
+}
+
+.btn-premium {
+  transition: all 0.3s ease;
+}
+
+.btn-premium:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(90, 120, 255, 0.35);
+}
+
+
+/* Ultra Minimal Glow Scrollbar */
+/* ::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1de28f;
+  border-radius: 20px;
+  box-shadow: 0 0 10px #1de28fcc;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #34ffb0;
+} */
+
+
+/* Stroke Draw Animation */
+@keyframes strokeDraw {
+  from {
+    stroke-dashoffset: 720;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-strokeDraw {
+  animation: strokeDraw 1.8s ease-out forwards;
+}
+
+/* Spin */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 6s linear infinite;
+}
+
+@keyframes spin-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.animate-spin-reverse {
+  animation: spin-reverse 8s linear infinite;
+}
+
+/* Fade In Logo */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 1.5s ease-out forwards;
+}
+
+/* Breathing Glow */
+@keyframes breathe {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(1.12); }
+}
+
+.animate-breathe {
+  animation: breathe 4s ease-in-out infinite;
+}
+
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-33.33%); }
+}
+
+.animate-marquee {
+  animation: marquee 10s linear infinite;
+}
+
+/* Infinite Marquee */
+.marquee-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: marquee-scroll 90s linear infinite;
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Prevent shrinking & ensure visibility */
+.client-logo {
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+
+/* Lazy Appear Animation */
+.lazy-section {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lazy-section.show {
+  opacity: 1;
+  transform: translateY(0px);
+}
+
+
+/* Premium Slider Styles */
+/* .client-logo {
+  position: relative;
+  width: 110px;
+  height: 55px;
+  margin: 0 35px;
+  display: inline-block;
+  filter: grayscale(100%);
+  
+  transform: scale(0.95);
+  transition: all 0.4s ease;
+} */
+
+/* .client-logo.revealed {
+  opacity: 1;
+  filter: grayscale(0%);
+} */
+
+.client-logo:hover {
+  transform: scale(1.08);
+  filter: grayscale(0%);
+}
+
+/* Whatsapp floating CTA */
+.whatsapp-floating {
+  position:static;
+  bottom: 22px;
+  left: 15px;
+  z-index: 999;
+  transition: transform 0.2s ease;
+}
+.whatsapp-floating:hover {
+  transform: scale(1.08);
+}
+
